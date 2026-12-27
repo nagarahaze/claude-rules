@@ -12,7 +12,7 @@
 | Git | clone と更新 | ZIP で入手する場合は不要 | `git --version` | https://git-scm.com/downloads |
 | Claude Code | 決まりを読んで使う | 必須 | `claude --version`(デスクトップアプリだけの場合は、アプリが開けること) | https://code.claude.com/docs/en/setup |
 
-`user/CLAUDE.md` と `assets/` を使うのに、ほかのソフトは要りません。Python を使う作業がある場合だけ Python(入手先 https://www.python.org/downloads/)が必要です。ないときの対処は `user/CLAUDE.md` の「Python」にあります。
+`user/CLAUDE.md` と `assets/` を使うのに、ほかのソフトは要りません。Python を使う作業がある場合だけ Python(入手先 <https://www.python.org/downloads/>)が必要です。ないときの対処は `user/CLAUDE.md` の「Python」にあります。
 
 ## 使い方
 
@@ -79,7 +79,8 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 ### 確認した範囲
 - Windows: 手順2とプロジェクトのひな形のコピーのコマンドは、一時フォルダで試しました。実際の `~/.claude` では試していません。
 - **macOS と Linux は未確認です。**
-- GitHub からの clone と ZIP の入手、`@` の読み込み、`/memory`、確認の表示は、どの環境でも未確認です。
+- Windows で、GitHub からの clone ができることを確かめました。
+- ZIP の入手、`@` の読み込み、`/memory`、確認の表示は、どの環境でも未確認です。
 
 クラウドのセッションには PC の `~/.claude` が持ち込まれないため、そこで必要な決まりは各プロジェクトの `CLAUDE.md` に書きます。
 
@@ -99,7 +100,7 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 このリポジトリの構成は、この表が正本です。
 
 ### プラグインの構成(作られうるフォルダとファイル)
-プラグインを作るときに使う場所です。2026-12-27 に公式ドキュメント(https://code.claude.com/docs/en/plugins/manifest-reference)で確認した内容です。この表で判断し、リンクは表が古いと疑うときに人が確かめるためのものです。必要なものだけを作ります。
+プラグインを作るときに使う場所です。2026-12-27 に公式ドキュメント(<https://code.claude.com/docs/en/plugins/manifest-reference>)で確認した内容です。この表で判断し、リンクは表が古いと疑うときに人が確かめるためのものです。必要なものだけを作ります。
 
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
@@ -133,7 +134,7 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 置き分け: Claude が読んで判断に使うものは `references/`、出力にそのまま使う・コピーするものは `assets/`。見本も同じ基準でどちらかに置く。
 
 ### プロジェクトの標準の構成
-2026-12-27 に公式ドキュメント(https://code.claude.com/docs/en/claude-directory)で確認した内容です。この表で判断し、リンクは表が古いと疑うときに人が確かめるためのものです。
+2026-12-27 に公式ドキュメント(<https://code.claude.com/docs/en/claude-directory>)で確認した内容です。この表で判断し、リンクは表が古いと疑うときに人が確かめるためのものです。
 
 | 場所 | 区分 | 入れるもの |
 | --- | --- | --- |
