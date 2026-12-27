@@ -23,29 +23,35 @@
    git clone https://github.com/nagarahaze/claude-rules "$HOME/Documents/Claude/Projects/claude-rules"
    ```
    Git を使わない場合は、GitHub のリポジトリのページで「Code」→「Download ZIP」を選び、展開したフォルダを `claude-rules` の名前で同じ場所に置きます。
-2. ユーザー側の `~/.claude/CLAUDE.md` を用意します。無ければひな形 `assets/user/CLAUDE.md` をコピーし、あれば読み込みの `@` の行だけを足します。下のコマンドは両方の場合に使え、すでにある内容を残し、同じ行は二重に足しません(UTF-8)。clone 先を変えた場合は、コマンドの `Documents/Claude/Projects/claude-rules` と、できたファイルの `@` の行を置き換えます(区切りは `/`)。
+2. 自分だけの決まりのフォルダと、ユーザー側の `~/.claude/CLAUDE.md` を用意します。自分だけの情報や決まりは `~/Documents/Claude/Local/` に置き、リポジトリやプロジェクトと分けます。下のコマンドは、無いフォルダとファイルをひな形(`assets/local/`、`assets/user/`)から作り、`~/.claude/CLAUDE.md` に無い `@` の行だけを足します。すでにある内容は残ります(UTF-8)。clone 先を変えた場合は、コマンドの `Documents/Claude/Projects/claude-rules` と、できたファイルの `@` の行を置き換えます(区切りは `/`)。`個人の決まり.md` の名前は例です。変える場合は、コマンドと `@` の行を合わせます。
 
    **Windows(PowerShell)**
    ```powershell
    $repo = "$HOME\Documents\Claude\Projects\claude-rules"
-   $line = '@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md'
+   $mine = "$HOME\Documents\Claude\Local\個人の決まり.md"
    $file = "$HOME\.claude\CLAUDE.md"
-   New-Item -ItemType Directory -Force "$HOME\.claude" | Out-Null
+   New-Item -ItemType Directory -Force "$HOME\Documents\Claude\Local", "$HOME\.claude" | Out-Null
+   if (-not (Test-Path $mine)) { Copy-Item "$repo\assets\local\個人の決まり.md" $mine }
    if (-not (Test-Path $file)) { Copy-Item "$repo\assets\user\CLAUDE.md" $file }
-   if (-not ((Get-Content $file -Encoding UTF8) -contains $line)) { [IO.File]::AppendAllText($file, "`n$line`n") }
+   foreach ($line in '@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md', '@~/Documents/Claude/Local/個人の決まり.md') {
+     if (-not ((Get-Content $file -Encoding UTF8) -contains $line)) { [IO.File]::AppendAllText($file, "`n$line`n") }
+   }
    ```
 
    **macOS(zsh)、Linux(bash)**
    ```sh
    repo="$HOME/Documents/Claude/Projects/claude-rules"
-   line='@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md'
+   mine="$HOME/Documents/Claude/Local/個人の決まり.md"
    file="$HOME/.claude/CLAUDE.md"
-   mkdir -p "$HOME/.claude"
+   mkdir -p "$HOME/Documents/Claude/Local" "$HOME/.claude"
+   [ -e "$mine" ] || cp "$repo/assets/local/個人の決まり.md" "$mine"
    [ -e "$file" ] || cp "$repo/assets/user/CLAUDE.md" "$file"
-   tr -d '\r' < "$file" | grep -qxF "$line" || printf '\n%s\n' "$line" >> "$file"
+   for line in '@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md' '@~/Documents/Claude/Local/個人の決まり.md'; do
+     tr -d '\r' < "$file" | grep -qxF "$line" || printf '\n%s\n' "$line" >> "$file"
+   done
    ```
 
-   コピーした場合は、ファイルを開いて「自分だけの決まりと情報」の必要な所を書き、使わない行を消します。自分だけの情報はこのファイルに書き、リポジトリには入れません。
+   `Local` の `個人の決まり.md` を開き、必要な所を書いて、使わない行を消します。
 3. Claude を開き直し、`/memory` を実行して、読み込まれる指示ファイルを確かめます。`/context` でも確認できます。外のファイルの読み込みについて確認が表示されたら、内容を確かめて許可します。
 
 ### 新しいプロジェクトで使う
@@ -94,6 +100,7 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 | `user/CLAUDE.md` | 独自 | すべての作業で守る決まり(20〜50行)。ファイル名は標準 |
 | `assets/project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | `assets/user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |
+| `assets/local/` | 独自 | `~/Documents/Claude/Local/` へ写すひな形 |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |
 
@@ -169,6 +176,9 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 | `plugins/` | 標準 | 入れたプラグイン(Claude が管理する) |
 
 このほかに、アプリが作るファイルがあります。`~/.claude.json`(`~/.claude/` の外)もアプリが管理します。
+
+### 自分だけのフォルダ(`~/Documents/Claude/Local/`)
+区分は独自です。自分だけの情報や決まりを置き、リポジトリやプロジェクトと分けます。`~/.claude/CLAUDE.md` から `@` で読み込みます。無い環境では「使い方」の手順で作ります。
 
 ## 決め方
 - 毎回読む決まりは `CLAUDE.md` に書きます。
