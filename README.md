@@ -23,35 +23,33 @@
    git clone https://github.com/nagarahaze/claude-rules "$HOME/Documents/Claude/Projects/claude-rules"
    ```
    Git を使わない場合は、GitHub のリポジトリのページで「Code」→「Download ZIP」を選び、展開したフォルダを `claude-rules` の名前で同じ場所に置きます。
-2. 自分だけの決まりのフォルダと、ユーザー側の `~/.claude/CLAUDE.md` を用意します。自分だけの情報や決まりは `~/Documents/Claude/Local/` に置き、リポジトリやプロジェクトと分けます。下のコマンドは、無いフォルダとファイルをひな形(`assets/local/`、`assets/user/`)から作り、`~/.claude/CLAUDE.md` に無い `@` の行だけを足します。すでにある内容は残ります(UTF-8)。clone 先を変えた場合は、コマンドの `Documents/Claude/Projects/claude-rules` と、できたファイルの `@` の行を置き換えます(区切りは `/`)。`個人の決まり.md` の名前は例です。変える場合は、コマンドと `@` の行を合わせます。
+2. 自分だけのフォルダ `~/Documents/Claude/Local/` と、ユーザー側の `~/.claude/CLAUDE.md` を用意します。下のコマンドは、無いフォルダとファイルをひな形(`assets/local/`、`assets/user/`)から作り、`~/.claude/CLAUDE.md` に `@` の行が無ければ足します。すでにある内容は残ります(UTF-8)。clone 先を変えた場合は、コマンドの `Documents/Claude/Projects/claude-rules` と、できたファイルの `@` の行を置き換えます(区切りは `/`)。
 
    **Windows(PowerShell)**
    ```powershell
    $repo = "$HOME\Documents\Claude\Projects\claude-rules"
-   $mine = "$HOME\Documents\Claude\Local\個人の決まり.md"
+   $local = "$HOME\Documents\Claude\Local"
    $file = "$HOME\.claude\CLAUDE.md"
-   New-Item -ItemType Directory -Force "$HOME\Documents\Claude\Local", "$HOME\.claude" | Out-Null
-   if (-not (Test-Path $mine)) { Copy-Item "$repo\assets\local\個人の決まり.md" $mine }
+   New-Item -ItemType Directory -Force $local, "$HOME\.claude" | Out-Null
+   if (-not (Test-Path "$local\secrets.md")) { Copy-Item "$repo\assets\local\secrets.md" "$local\secrets.md" }
    if (-not (Test-Path $file)) { Copy-Item "$repo\assets\user\CLAUDE.md" $file }
-   foreach ($line in '@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md', '@~/Documents/Claude/Local/個人の決まり.md') {
-     if (-not ((Get-Content $file -Encoding UTF8) -contains $line)) { [IO.File]::AppendAllText($file, "`n$line`n") }
-   }
+   $line = '@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md'
+   if (-not ((Get-Content $file -Encoding UTF8) -contains $line)) { [IO.File]::AppendAllText($file, "`n$line`n") }
    ```
 
    **macOS(zsh)、Linux(bash)**
    ```sh
    repo="$HOME/Documents/Claude/Projects/claude-rules"
-   mine="$HOME/Documents/Claude/Local/個人の決まり.md"
+   local_dir="$HOME/Documents/Claude/Local"
    file="$HOME/.claude/CLAUDE.md"
-   mkdir -p "$HOME/Documents/Claude/Local" "$HOME/.claude"
-   [ -e "$mine" ] || cp "$repo/assets/local/個人の決まり.md" "$mine"
+   mkdir -p "$local_dir" "$HOME/.claude"
+   [ -e "$local_dir/secrets.md" ] || cp "$repo/assets/local/secrets.md" "$local_dir/secrets.md"
    [ -e "$file" ] || cp "$repo/assets/user/CLAUDE.md" "$file"
-   for line in '@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md' '@~/Documents/Claude/Local/個人の決まり.md'; do
-     tr -d '\r' < "$file" | grep -qxF "$line" || printf '\n%s\n' "$line" >> "$file"
-   done
+   line='@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md'
+   tr -d '\r' < "$file" | grep -qxF "$line" || printf '\n%s\n' "$line" >> "$file"
    ```
 
-   `Local` の `個人の決まり.md` を開き、必要な所を書いて、使わない行を消します。
+   `Local` の `secrets.md` を開き、必要な項目を書きます。未記載は `(none)` のままにします。
 3. Claude を開き直し、`/memory` を実行して、読み込まれる指示ファイルを確かめます。`/context` でも確認できます。外のファイルの読み込みについて確認が表示されたら、内容を確かめて許可します。
 
 ### 新しいプロジェクトで使う
@@ -73,8 +71,31 @@ clone した場合は、次のコマンドを実行します(3つの環境で同
 git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 ```
 
+### rules を足したとき
+拡張子やフォルダを限る決まりは、このリポジトリの `rules/` に置きます。どのファイルにも `paths` を付けます(すべての作業で守る決まりは `user/CLAUDE.md` に書きます)。`~/.claude/rules/` の決まりの `paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。`rules/` は、最初の決まりを作るときに作ります。
+
+`~/.claude/rules/` は取得元ごとに「持ち主/リポジトリ名」の階層で分けます。このリポジトリの分は `~/.claude/rules/nagarahaze/claude-rules` を `rules/` へのリンクにします。一度作れば、`git pull` で増えたファイルもそのまま対象になります。コピーは使いません。clone を移した場合は、リンクを外して作り直します。
+
+**Windows(PowerShell)** ジャンクションを使います。
+```powershell
+$link = "$HOME\.claude\rules\nagarahaze\claude-rules"
+New-Item -ItemType Directory -Force "$HOME\.claude\rules\nagarahaze" | Out-Null
+if (-not (Test-Path $link)) { New-Item -ItemType Junction -Path $link -Target "$HOME\Documents\Claude\Projects\claude-rules\rules" | Out-Null }
+```
+
+**macOS(zsh)、Linux(bash)**
+```sh
+link="$HOME/.claude/rules/nagarahaze/claude-rules"
+mkdir -p "$HOME/.claude/rules/nagarahaze"
+[ -e "$link" ] || ln -s "$HOME/Documents/Claude/Projects/claude-rules/rules" "$link"
+```
+
+リンクを外すときは、リンクだけを消します。Windows は `(Get-Item "$HOME\.claude\rules\nagarahaze\claude-rules").Delete()`、macOS と Linux は `rm "$HOME/.claude/rules/nagarahaze/claude-rules"`(末尾に `/` を付けない)です。
+
+リンクを作ったら Claude を開き直し、対象のファイルを読ませてから `/context` で決まりが読み込まれたかを確かめます。
+
 ### 外し方
-`~/.claude/CLAUDE.md` をエディタで開き、足した行を消して保存します。写したプロジェクトの `CLAUDE.md` は残ります。
+`~/.claude/CLAUDE.md` をエディタで開き、足した行を消して保存します。rules のリンクを作った場合は、「rules を足したとき」の手順で外します。写したプロジェクトの `CLAUDE.md` は残ります。
 
 | 環境 | 開くコマンド |
 | --- | --- |
@@ -84,6 +105,7 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 
 ### 確認した範囲
 - Windows: 手順2とプロジェクトのひな形のコピーのコマンドは、一時フォルダで試しました。実際の `~/.claude` では試していません。
+- rules のリンク: Windows の Claude Code で、一時フォルダの `rules/nagarahaze/claude-rules`(ジャンクション)越しに、`paths` の無い決まりは開始時に、`paths` 付きの決まりは該当するファイルを読んだ後に読み込まれることを確かめました(API は手元の代役)。デスクトップアプリでは未確認です。
 - **macOS と Linux は未確認です。**
 - Windows で、GitHub からの clone ができることを確かめました。
 - ZIP の入手、`@` の読み込み、`/memory`、確認の表示は、どの環境でも未確認です。
@@ -98,6 +120,7 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
 | `user/CLAUDE.md` | 独自 | すべての作業で守る決まり(20〜50行)。ファイル名は標準 |
+| `rules/` | 独自 | `paths` 付きの決まり(あるときだけ作る)。`~/.claude/rules/nagarahaze/claude-rules` からリンクする |
 | `assets/project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | `assets/user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |
 | `assets/local/` | 独自 | `~/Documents/Claude/Local/` へ写すひな形 |
@@ -178,7 +201,12 @@ git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 このほかに、アプリが作るファイルがあります。`~/.claude.json`(`~/.claude/` の外)もアプリが管理します。
 
 ### 自分だけのフォルダ(`~/Documents/Claude/Local/`)
-区分は独自です。自分だけの情報や決まりを置き、リポジトリやプロジェクトと分けます。`~/.claude/CLAUDE.md` から `@` で読み込みます。無い環境では「使い方」の手順で作ります。
+区分は独自です。セキュリティに関わる情報(ユーザーID、パスワード、サーバーの接続先など)で Git で管理できないものと、その PC だけの事情を置き、どのリポジトリにも入れません。それ以外の決まりは Git で管理するものに書きます。無い環境では「使い方」の手順で作ります。
+
+| 場所 | 内容 | 読まれるとき |
+| --- | --- | --- |
+| `secrets.md` | ユーザーID、パスワード、接続先などの一覧 | 作業に必要なとき |
+| `<分類>.md` | その分類の情報(PC だけの事情など) | 作業に必要なとき |
 
 ## 決め方
 - 毎回読む決まりは `CLAUDE.md` に書きます。
