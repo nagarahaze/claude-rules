@@ -2,7 +2,9 @@
 
 > 作者が自分用に作った決まりとひな形です。ほかの環境で期待どおりに動くことや、Claude の作業結果が改善することは保証しません。取り込む前に内容を確認してください。
 
-すべてのプロジェクトで使う Claude Code の決まりと、新しいプロジェクトのひな形です。公開するリポジトリのため、個人の情報は入れません。このリポジトリだけで使えます。
+すべてのプロジェクトで使う Claude Code の決まりと、新しいプロジェクトのひな形です。個人の情報は入れません。このリポジトリだけで使えます。
+
+![全体図。Claude が読むファイルと、~/.claude、claude-rules、claude-plugins の関係](references/overview.png)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -18,7 +20,7 @@
 
 `CLAUDE.md` の `@` の取り込みは、手元のファイルのパスを指定する仕組みです。そのため、このリポジトリを手元に置いて使います。環境ごとの標準シェル(Windows は PowerShell、macOS は zsh、Linux は bash)を使います。
 
-1. このリポジトリを clone します(3つの環境で同じコマンドです)。clone 先のパスには空白を入れないでください。
+1. このリポジトリを clone します(3つの環境で同じコマンドです)。取得に認証が必要な場合は、先に GitHub の認証を済ませます。HTTPS なら `gh auth login` と `gh auth setup-git`([GitHub CLI](https://cli.github.com/))、SSH ならパスフレーズの入力なしで使える鍵を用意します。clone 先のパスには空白を入れないでください。
    ```
    git clone https://github.com/nagarahaze/claude-rules "$HOME/Documents/Claude/Projects/claude-rules"
    ```
@@ -53,7 +55,7 @@
 3. Claude を開き直し、`/memory` を実行して、読み込まれる指示ファイルを確かめます。`/context` でも確認できます。外のファイルの読み込みについて確認が表示されたら、内容を確かめて許可します。
 
 ### 新しいプロジェクトで使う
-プロジェクトのフォルダで実行します。`CLAUDE.md` がすでにある場合は、上書きしません。写したあと、中身を書き換えます。
+プロジェクトのフォルダで実行します。`CLAUDE.md` がすでにある場合は、上書きしません。写したあと、中身を書き換えます。そのプロジェクトだけの決まりやスキルは、そのリポジトリの `.claude/` に置きます。
 
 **Windows(PowerShell)**
 ```powershell
@@ -70,6 +72,16 @@ clone した場合は、次のコマンドを実行します(3つの環境で同
 ```
 git -C "$HOME/Documents/Claude/Projects/claude-rules" pull
 ```
+
+### いつ読まれるか
+| 時期 | 読まれるもの |
+| --- | --- |
+| セッションの開始時 | `~/.claude/CLAUDE.md` と `@` 先の `user/CLAUDE.md`、プロジェクトの `CLAUDE.md` と `CLAUDE.local.md`、`paths` の無い rules |
+| 対象のファイルを読んだとき | `paths` 付きの rules(`~/.claude/rules/` と `.claude/rules/`) |
+| 作業で必要なとき | `~/Documents/Claude/Local/` の該当するファイル |
+| 自動では読まれない | `README.md`、`references/`、ひな形(写した先が読まれる) |
+
+クラウドのセッションには PC の `~/.claude` と `Local/` が持ち込まれないため、そこで必要な決まりは各プロジェクトの `CLAUDE.md` に書きます。
 
 ### rules を足したとき
 拡張子やフォルダを限る決まりは、このリポジトリの `rules/` に置きます。どのファイルにも `paths` を付けます(すべての作業で守る決まりは `user/CLAUDE.md` に書きます)。`~/.claude/rules/` の決まりの `paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。`rules/` は、最初の決まりを作るときに作ります。
@@ -110,8 +122,6 @@ mkdir -p "$HOME/.claude/rules/nagarahaze"
 - Windows で、GitHub からの clone ができることを確かめました。
 - ZIP の入手、`@` の読み込み、`/memory`、確認の表示は、どの環境でも未確認です。
 
-クラウドのセッションには PC の `~/.claude` が持ち込まれないため、そこで必要な決まりは各プロジェクトの `CLAUDE.md` に書きます。
-
 ## 構成
 区分は、標準(Claude の公式の仕様にある名前と場所)、慣例(Git などで広く使う名前)、独自(自分で決めた)です。空のフォルダは作りません。
 
@@ -124,6 +134,7 @@ mkdir -p "$HOME/.claude/rules/nagarahaze"
 | `assets/project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | `assets/user/` | 独自 | `~/.claude/CLAUDE.md` へ写すひな形 |
 | `assets/local/` | 独自 | `~/Documents/Claude/Local/` へ写すひな形 |
+| `references/` | 独自 | 資料。`overview.png` は2つのリポジトリの全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |
 
@@ -215,7 +226,7 @@ mkdir -p "$HOME/.claude/rules/nagarahaze"
 
 ## アップロードの決まり
 - トークン、パスワード、API キー、秘密鍵、`.env` は入れません。
-- このリポジトリは公開するため、個人情報、端末固有のパスやユーザー名、セキュリティ上の問題になる情報、他人の著作物を入れません。
+- このリポジトリには、個人情報、端末固有のパスやユーザー名、セキュリティ上の問題になる情報、他人の著作物を入れません。
 - ファイルの中身だけでなく、画像、ファイル名、commit の履歴と作者情報も確かめます。
 - push の前に、対象ファイルと検査結果を確認します。
 
