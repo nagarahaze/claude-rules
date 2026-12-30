@@ -25,24 +25,32 @@
    git clone https://github.com/nagarahaze/claude-rules "$HOME/Claude/Projects/claude-rules"
    ```
    Git を使わない場合は、GitHub のリポジトリのページで「Code」→「Download ZIP」を選び、展開したフォルダを `claude-rules` の名前で同じ場所に置きます。
-2. プロジェクトのフォルダで、共通の決まりを写します(下の「決まりを写す」)。
+2. プロジェクトのフォルダで、使う分類の決まりを写します(下の「決まりを写す」)。
 3. Claude を開き直し、`/memory` か `/context` で読み込まれた決まりを確かめます。
 4. 写した決まりを、そのプロジェクトのリポジトリに commit します。Claude Code (Cloud) はこれを読みます。
 
 手順や分野の知識のスキルと、プロジェクトの `CLAUDE.md` のひな形は [claude-plugins](https://github.com/nagarahaze/claude-plugins) にあります。プラグインはユーザー単位かプロジェクト単位で追加します。自分だけの情報(PC の事情など)は `CLAUDE.local.md` に書き、`.gitignore` に入れます。
 
 ### 決まりを写す
-このリポジトリの `rules/` のフォルダを、プロジェクトの `.claude/rules/nagarahaze/claude-rules/` へフォルダごと写します。`common/` はすべてのプロジェクトへ写し、ほかの分類は使うプロジェクトだけへ写します。
+このリポジトリの `rules/` の分類のうち使うものを、プロジェクトの `.claude/rules/nagarahaze/claude-rules/` へフォルダごと写します。
 
-下のコマンドは、プロジェクトのフォルダで実行します。分類を写すときは `common` を分類の名前に置き換えます。写し直すときも同じコマンドで、写し先のフォルダを入れ直します。写したファイルは直接編集せず、このリポジトリの側を直して写し直します。そのプロジェクトだけの決まりは `CLAUDE.md` か、`nagarahaze/` の外の `.claude/rules/` に書きます。
+| 分類 | 内容 |
+| --- | --- |
+| `answers` | 回答の言語、書き方、確かめ方 |
+| `documents` | 文書と図の書き方、ファイル形式、文字コードと改行 |
+| `workflow` | 作業の進め方、commit と push と PR、完了の条件 |
+| `safety` | 取り消せない操作、インストール、保護の設定 |
+| `secrets` | 秘密情報と PC だけの情報の扱い |
+
+下のコマンドは、プロジェクトのフォルダで実行します。1行目には使う分類の名前を並べます。写し直すときも同じコマンドで、写し先のフォルダを入れ直します。写したファイルは直接編集せず、このリポジトリの側を直して写し直します。`rules/` に無い分類の写しは削除します。そのプロジェクトだけの決まりは `CLAUDE.md` か、`nagarahaze/` の外の `.claude/rules/` に書きます。
 
 **Windows(PowerShell)**
 ```powershell
-$category = "common"
-$source = "$HOME\Claude\Projects\claude-rules\rules\$category"
-$dest = ".claude\rules\nagarahaze\claude-rules\$category"
-if (-not $category -or -not (Test-Path $source)) { Write-Host "分類がありません: $source" }
-else {
+$categories = @("answers", "documents", "workflow", "safety", "secrets")
+foreach ($category in $categories) {
+    $source = "$HOME\Claude\Projects\claude-rules\rules\$category"
+    $dest = ".claude\rules\nagarahaze\claude-rules\$category"
+    if (-not $category -or -not (Test-Path $source)) { Write-Host "分類がありません: $source"; continue }
     if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
     New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
     Copy-Item $source $dest -Recurse
@@ -51,12 +59,12 @@ else {
 
 **macOS(zsh)、Linux(bash)**
 ```sh
-category="common"
-source_dir="$HOME/Claude/Projects/claude-rules/rules/$category"
-dest=".claude/rules/nagarahaze/claude-rules/$category"
-if [ -z "$category" ] || [ ! -d "$source_dir" ]; then echo "分類がありません: $source_dir"
-else rm -rf "$dest" && mkdir -p "$(dirname "$dest")" && cp -R "$source_dir" "$dest"
-fi
+for category in answers documents workflow safety secrets; do
+  source_dir="$HOME/Claude/Projects/claude-rules/rules/$category"
+  dest=".claude/rules/nagarahaze/claude-rules/$category"
+  if [ ! -d "$source_dir" ]; then echo "分類がありません: $source_dir"; continue; fi
+  rm -rf "$dest" && mkdir -p "$(dirname "$dest")" && cp -R "$source_dir" "$dest"
+done
 ```
 
 使うのをやめるときは、`.claude/rules/nagarahaze/claude-rules/` の分類のフォルダを削除します。
@@ -78,10 +86,10 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 Claude Code (Cloud) のセッションには、リポジトリに commit した `CLAUDE.md` と `.claude/rules/` が届き、claude.ai で有効にしたスキルも読み込まれます。Git に入れていない `CLAUDE.local.md` は届きません([公式](https://code.claude.com/docs/en/cloud-environments))。claude.ai のチャットに届くのは、有効にしたプラグインとスキルです。
 
 ### 分類を作る
-テーマごとに分ける決まりは、このリポジトリの `rules/<分類>/` に置きます。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、写したプロジェクトのすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。
+決まりは、このリポジトリの `rules/<分類>/` に内容ごとに置きます。分類は必要になったら足します。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、写したプロジェクトのすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。
 
 ### 確認した範囲
-- Windows: 決まりを写すコマンドは、一時フォルダで試しました。写した `rules/nagarahaze/claude-rules/common/` が Windows の Claude Code で読み込まれることを確かめました。
+- Windows: 決まりを写すコマンドは、一時フォルダで試しました。写した `rules/nagarahaze/claude-rules/<分類>/` が Windows の Claude Code で読み込まれることを確かめました。
 - **macOS と Linux、Claude Code (Cloud) のセッション、デスクトップアプリは未確認です。**
 - Windows で、GitHub からの clone ができることを確かめました。
 - ZIP の入手と `/memory` は未確認です。
@@ -94,8 +102,7 @@ Claude Code (Cloud) のセッションには、リポジトリに commit した 
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
 | `rules/` | 独自 | プロジェクトの `.claude/rules/` へ写す決まり。分類ごとのフォルダに分ける |
-| └ `common/` | 独自 | すべてのプロジェクトへ写す決まり |
-| └ `<分類>/` | 独自 | 使うプロジェクトだけへ写す決まり(あるときだけ作る) |
+| └ `<分類>/` | 独自 | 内容ごとの決まり。使う分類だけを写す |
 | `references/` | 独自 | 資料。`overview.svg` は2つのリポジトリの全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |
@@ -178,7 +185,7 @@ Claude Code (Cloud) のセッションには、リポジトリに commit した 
 このほかに、アプリが作るファイルがあります。`~/.claude.json`(`~/.claude/` の外)もアプリが管理します。
 
 ## 決め方
-- どのプロジェクトでも守る決まりは `rules/common/`、テーマ別の決まりは `rules/<分類>/`、手順と分野の知識は claude-plugins のスキル、プロジェクト固有のものはそのリポジトリ、自分だけの情報はそのプロジェクトの `CLAUDE.local.md` に書きます。
+- 共通の決まりは `rules/<分類>/`、手順と分野の知識は claude-plugins のスキル、プロジェクト固有のものはそのリポジトリ、自分だけの情報はそのプロジェクトの `CLAUDE.local.md` に書きます。
 - 退避するときは `_retired/<YYYY-MM-DD>/` に移し(独自)、指示ファイル(`CLAUDE.md`、`SKILL.md`、rules など)は名前の末尾に `.old` を付けます。
 
 ## アップロードの決まり
