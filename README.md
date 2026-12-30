@@ -4,7 +4,7 @@
 
 すべてのプロジェクトで使う Claude Code の決まりと、新しいプロジェクトのひな形です。個人の情報は入れません。このリポジトリだけで使えます。
 
-![全体図。claude-rules と claude-plugins の内容が、ローカルの Code、claude.ai のチャット、クラウドの Code へ届く経路。rules の分類はプロジェクトへ写して読まれ、プロジェクトは push でクラウドの Code に届く](references/overview.svg)
+![全体図。claude-rules の決まりはローカルの Code が読み、rules の分類はプロジェクトへ写して push でクラウドの Code に届く。claude-plugins のプラグインは claude.ai に追加すると、チャットと Code に届く](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -50,7 +50,7 @@
 3. Claude を開き直し、`/memory` を実行して、読み込まれる指示ファイルを確かめます。`/context` でも確認できます。`~/.claude/CLAUDE.md` の `@` の取り込みは、確認の表示なしで読まれます(デスクトップアプリの Cowork では確認が出ます)。
 
 ### claude.ai で使う
-[`user/instructions.md`](user/instructions.md) の中身を、claude.ai の Settings にある個人向けの指示欄(「Instructions for Claude」。画面によっては「Instructions」)へ貼ります([公式](https://support.claude.com/en/articles/10185728-what-personal-preferences-can-i-set-in-claude))。指示欄の文は、claude.ai のチャットと Claude Code のクラウドのセッションで使われます。このファイルは必要最低限の内容にし、原則として変えません。直したら貼り直します。手順や分野の知識のスキルは [claude-plugins](https://github.com/nagarahaze/claude-plugins) から追加します。
+手順や分野の知識のスキルは [claude-plugins](https://github.com/nagarahaze/claude-plugins) から追加します。
 
 ### 新しいプロジェクトで使う
 プロジェクトのフォルダで実行します。`CLAUDE.md` がすでにある場合は、上書きしません。写したあと、中身を書き換えます。そのプロジェクトだけの決まりやスキルは、そのリポジトリの `.claude/` に置きます。自分だけの情報(PC の事情など)は `CLAUDE.local.md` に書き、`.gitignore` に入れます。
@@ -79,7 +79,7 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 | 作業で必要なとき | スキル |
 | 自動では読まれない | `README.md`、`references/`、ひな形(写した先が読まれる) |
 
-クラウドのセッションには PC の `~/.claude` と、Git に入れていない `CLAUDE.local.md` が持ち込まれません([公式](https://code.claude.com/docs/en/cloud-environments))。リポジトリの `CLAUDE.md` と `.claude/rules/` は読まれ、claude.ai の指示欄の文と、claude.ai で有効にしたスキルも読み込まれます。そのプロジェクトで必ず守る決まりは、リポジトリの `CLAUDE.md` と `.claude/rules/` に書きます。claude.ai のチャットに届くのは、指示欄の文と、有効にしたスキルです。
+クラウドのセッションには PC の `~/.claude` と、Git に入れていない `CLAUDE.local.md` が持ち込まれません([公式](https://code.claude.com/docs/en/cloud-environments))。リポジトリの `CLAUDE.md` と `.claude/rules/` は読まれ、claude.ai で有効にしたスキルも読み込まれます。そのプロジェクトで必ず守る決まりは、リポジトリの `CLAUDE.md` と `.claude/rules/` に書きます。claude.ai のチャットはリポジトリの `CLAUDE.md` を読まず、有効にしたプラグインとスキルを使います。
 
 ### rules を分類ごとに使う
 テーマごとに分ける決まりは、このリポジトリの `rules/<分類>/` に置きます。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、置いた範囲のすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。`rules/` と分類のフォルダは、最初の決まりを作るときに作ります。
@@ -117,7 +117,7 @@ fi
 置いたら Claude を開き直し、対象のファイルを読ませてから `/context` で決まりが読み込まれたかを確かめます。写しと正本の違いは `config-keeper` の `audit-config` で点検できます。
 
 ### 外し方
-`~/.claude/CLAUDE.md` をエディタで開き、足した行を消して保存します。rules の分類を写した場合は、写したフォルダを削除します。claude.ai の指示欄に貼った文は、その欄で消します。写したプロジェクトの `CLAUDE.md` は残ります。
+`~/.claude/CLAUDE.md` をエディタで開き、足した行を消して保存します。rules の分類を写した場合は、写したフォルダを削除します。写したプロジェクトの `CLAUDE.md` は残ります。
 
 | 環境 | 開くコマンド |
 | --- | --- |
@@ -130,7 +130,7 @@ fi
 - `~/.claude/CLAUDE.md` → `user/instructions.md` の `@` の取り込みは、Windows の Claude Code で読み込まれることを確かめました。
 - **macOS と Linux は未確認です。**
 - Windows で、GitHub からの clone ができることを確かめました。
-- ZIP の入手、`/memory`、claude.ai への貼り付けは未確認です。
+- ZIP の入手と `/memory` は未確認です。
 
 ## 構成
 区分は、標準(Claude の公式の仕様にある名前と場所)、慣例(Git などで広く使う名前)、独自(自分で決めた)です。空のフォルダは作りません。
@@ -139,7 +139,7 @@ fi
 | 場所 | 区分 | 内容 |
 | --- | --- | --- |
 | `CLAUDE.md` | 標準 | このリポジトリで作業するときの決まり |
-| `user/instructions.md` | 独自 | すべての作業で守る必要最低限の決まりの正本。claude.ai の指示欄に貼り、`~/.claude/CLAUDE.md` が `@` で読み込む |
+| `user/instructions.md` | 独自 | すべての作業で守る必要最低限の決まりの正本。`~/.claude/CLAUDE.md` が `@` で読み込む |
 | `rules/` | 独自 | テーマ別の決まり(あるときだけ作る)。分類ごとのフォルダ(`rules/<分類>/`)に分ける。使う分類だけをプロジェクトの `.claude/rules/` へ写す |
 | `assets/` | 独自 | ひな形を置くフォルダ |
 | └ `project/` | 独自 | 新しいプロジェクトへ写すひな形 |

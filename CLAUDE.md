@@ -1,6 +1,6 @@
 このリポジトリは、プロジェクト共通の決まり(`user/`、`rules/`)とひな形(`assets/`)を管理する。
 
-`user/instructions.md` は、すべての作業で守る必要最低限の決まりで、原則として変えない。直したら、claude.ai の指示欄へ貼り直すよう伝える。ほかの決まりは、ひな形、`rules/`、claude-plugins のスキルに書く。
+`user/instructions.md` は、すべての作業で守る必要最低限の決まりで、原則として変えない。ほかの決まりは、ひな形、`rules/`、claude-plugins のスキルに書く。
 
 追加・変更・削除の前に `README.md` の構成と決まりを読んで従う。`manage-config` スキルがあれば使う。
 
