@@ -4,7 +4,7 @@
 
 プロジェクトへ写して使う Claude Code の決まりです。適用先はプロジェクトだけです。個人の情報は入れません。このリポジトリだけで使えます。
 
-![全体図。claude-rules の決まりはプロジェクトの各リポジトリへ写し、push でClaude Code (Cloud) に届く。claude-plugins のプラグインは、Claude Code (Local) では ~/.claude かリポジトリの設定へインストールし、Claude Code (Cloud) へもインストールする](references/overview.svg)
+![全体図。claude-rules の決まりはプロジェクトの各リポジトリへ写し、push で Claude Code (Cloud) に届く。claude-plugins のプラグインは、Claude Code (Local) では ~/.claude かリポジトリの設定へインストールし、Claude Code (Cloud) へもインストールする](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
