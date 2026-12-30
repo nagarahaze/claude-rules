@@ -1,3 +1,3 @@
 # 自分の決まり
 
-@~/Documents/Claude/Projects/claude-rules/user/CLAUDE.md
+@~/Claude/Projects/claude-rules/user/CLAUDE.md
