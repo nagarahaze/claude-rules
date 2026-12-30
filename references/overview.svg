@@ -37,7 +37,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hir
 </defs>
 <rect x="16" y="48" width="494" height="546" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
 <path d="M17,84 V56 q0,-7 7,-7 H502 q7,0 7,7 V84 Z" fill="#f6f8fa"/>
-<text x="32" y="72" class="title">local Code</text>
+<text x="32" y="72" class="title">Claude Code (Local)</text>
 <rect x="28" y="92" width="470" height="84" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
 <path d="M29,128 V100 q0,-7 7,-7 H490 q7,0 7,7 V128 Z" fill="#f6f8fa"/>
 <text x="44" y="116" class="title">~/.claude/</text>
@@ -109,7 +109,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hir
 <path transform="translate(960,544) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="984" y="557" class="name">.lsp.json</text>
 <rect x="1366" y="92" width="476" height="166" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
 <path d="M1367,128 V100 q0,-7 7,-7 H1834 q7,0 7,7 V128 Z" fill="#f6f8fa"/>
-<text x="1382" y="116" class="title">cloud Code</text>
+<text x="1382" y="116" class="title">Claude Code (Cloud)</text>
 <rect x="1374" y="136" width="460" height="32" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
 <path transform="translate(1390,144) scale(0.6667)" d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.252.252 0 0 0-.208-.11Z" fill="#59636e"/><text x="1414" y="157" class="name">plugins/</text>
 <rect x="1374" y="174" width="460" height="32" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>

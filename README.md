@@ -4,7 +4,7 @@
 
 プロジェクトへ写して使う Claude Code の決まりです。適用先はプロジェクトだけです。個人の情報は入れません。このリポジトリだけで使えます。
 
-![全体図。claude-rules の決まりはプロジェクトの各リポジトリへ写し、push でクラウドの Code に届く。claude-plugins のプラグインは、ローカルでは ~/.claude かリポジトリの設定へインストールし、クラウドの Code へもインストールする](references/overview.svg)
+![全体図。claude-rules の決まりはプロジェクトの各リポジトリへ写し、push でClaude Code (Cloud) に届く。claude-plugins のプラグインは、Claude Code (Local) では ~/.claude かリポジトリの設定へインストールし、Claude Code (Cloud) へもインストールする](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -27,7 +27,7 @@
    Git を使わない場合は、GitHub のリポジトリのページで「Code」→「Download ZIP」を選び、展開したフォルダを `claude-rules` の名前で同じ場所に置きます。
 2. プロジェクトのフォルダで、共通の決まりを写します(下の「決まりを写す」)。
 3. Claude を開き直し、`/memory` か `/context` で読み込まれた決まりを確かめます。
-4. 写した決まりを、そのプロジェクトのリポジトリに commit します。クラウドの Code はこれを読みます。
+4. 写した決まりを、そのプロジェクトのリポジトリに commit します。Claude Code (Cloud) はこれを読みます。
 
 手順や分野の知識のスキルと、プロジェクトの `CLAUDE.md` のひな形は [claude-plugins](https://github.com/nagarahaze/claude-plugins) にあります。プラグインはユーザー単位かプロジェクト単位で追加します。自分だけの情報(PC の事情など)は `CLAUDE.local.md` に書き、`.gitignore` に入れます。
 
@@ -75,14 +75,14 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 | 作業で必要なとき | スキル |
 | 自動では読まれない | `README.md`、`references/`、このリポジトリの `rules/`(写した先が読まれる) |
 
-クラウドのセッションには、リポジトリに commit した `CLAUDE.md` と `.claude/rules/` が届き、claude.ai で有効にしたスキルも読み込まれます。Git に入れていない `CLAUDE.local.md` は届きません([公式](https://code.claude.com/docs/en/cloud-environments))。claude.ai のチャットに届くのは、有効にしたプラグインとスキルです。
+Claude Code (Cloud) のセッションには、リポジトリに commit した `CLAUDE.md` と `.claude/rules/` が届き、claude.ai で有効にしたスキルも読み込まれます。Git に入れていない `CLAUDE.local.md` は届きません([公式](https://code.claude.com/docs/en/cloud-environments))。claude.ai のチャットに届くのは、有効にしたプラグインとスキルです。
 
 ### 分類を作る
 テーマごとに分ける決まりは、このリポジトリの `rules/<分類>/` に置きます。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、写したプロジェクトのすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。
 
 ### 確認した範囲
 - Windows: 決まりを写すコマンドは、一時フォルダで試しました。写した `rules/nagarahaze/claude-rules/common/` が Windows の Claude Code で読み込まれることを確かめました。
-- **macOS と Linux、クラウドのセッション、デスクトップアプリは未確認です。**
+- **macOS と Linux、Claude Code (Cloud) のセッション、デスクトップアプリは未確認です。**
 - Windows で、GitHub からの clone ができることを確かめました。
 - ZIP の入手と `/memory` は未確認です。
 
