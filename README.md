@@ -4,7 +4,7 @@
 
 すべてのプロジェクトで使う Claude Code の決まりと、新しいプロジェクトのひな形です。個人の情報は入れません。このリポジトリだけで使えます。
 
-![全体図。Claude が読むファイルの場所と読まれる時期、claude-rules、claude-plugins との関係](references/overview.svg)
+![全体図。Claude が読むファイルの場所と、claude-rules、claude-plugins との関係](references/overview.svg)
 
 ## 前提となるソフト
 インストールは自分で行います。確認コマンドは PowerShell、zsh、bash で共通です。
@@ -81,7 +81,7 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 | 作業で必要なとき | `~/Claude/Local/` の該当するファイル |
 | 自動では読まれない | `README.md`、`references/`、ひな形(写した先が読まれる) |
 
-クラウドのセッションには PC の `~/.claude` と `Local/` が持ち込まれないため、そこで必要な決まりは各プロジェクトの `CLAUDE.md` に書きます。
+クラウドのセッションには PC の `~/.claude` と `Local/` が持ち込まれないため、そこで必要な共通の決まりは rules の分類を `.claude/rules/` へ写し、プロジェクト固有の決まりは `CLAUDE.md` に書きます。
 
 ### rules を分類ごとに使う
 テーマごとに分ける決まりは、このリポジトリの `rules/<分類>/` に置きます。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、置いた範囲のすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。`rules/` と分類のフォルダは、最初の決まりを作るときに作ります。
@@ -259,7 +259,7 @@ cp -R "$HOME/Claude/Projects/claude-rules/rules/$category/." ".claude/rules/$cat
 ## 決め方
 - 毎回読む決まりは `CLAUDE.md` に書きます。
 - プラグインとスキルのスクリプトは Python にそろえる。標準ライブラリを基本にし、追加のライブラリが要る場合は前提ソフトに書く。
-- 退避するときは `_retired/<YYYY-MM-DD>/` に移し(独自)、`CLAUDE.md` は名前の末尾に `.old` を付けます。
+- 退避するときは `_retired/<YYYY-MM-DD>/` に移し(独自)、指示ファイル(`CLAUDE.md`、`SKILL.md`、rules など)は名前の末尾に `.old` を付けます。
 
 ## アップロードの決まり
 - トークン、パスワード、API キー、秘密鍵、`.env` は入れません。
