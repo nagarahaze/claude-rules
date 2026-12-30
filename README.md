@@ -50,7 +50,7 @@
 3. Claude を開き直し、`/memory` を実行して、読み込まれる指示ファイルを確かめます。`/context` でも確認できます。`~/.claude/CLAUDE.md` の `@` の取り込みは、確認の表示なしで読まれます(デスクトップアプリの Cowork では確認が出ます)。
 
 ### claude.ai で使う
-[`user/instructions.md`](user/instructions.md) の中身を、claude.ai の Settings にある個人向けの指示欄(「Instructions for Claude」。画面によっては「Instructions」)へ貼ります([公式](https://support.claude.com/en/articles/10185728-what-personal-preferences-can-i-set-in-claude))。このファイルは必要最低限の内容にし、原則として変えません。直したら貼り直します。手順や分野の知識のスキルは [claude-plugins](https://github.com/nagarahaze/claude-plugins) から追加します。
+[`user/instructions.md`](user/instructions.md) の中身を、claude.ai の Settings にある個人向けの指示欄(「Instructions for Claude」。画面によっては「Instructions」)へ貼ります([公式](https://support.claude.com/en/articles/10185728-what-personal-preferences-can-i-set-in-claude))。指示欄の文は、claude.ai のチャットと Claude Code のクラウドのセッションで使われます。このファイルは必要最低限の内容にし、原則として変えません。直したら貼り直します。手順や分野の知識のスキルは [claude-plugins](https://github.com/nagarahaze/claude-plugins) から追加します。
 
 ### 新しいプロジェクトで使う
 プロジェクトのフォルダで実行します。`CLAUDE.md` がすでにある場合は、上書きしません。写したあと、中身を書き換えます。そのプロジェクトだけの決まりやスキルは、そのリポジトリの `.claude/` に置きます。自分だけの情報(PC の事情など)は `CLAUDE.local.md` に書き、`.gitignore` に入れます。
@@ -79,7 +79,7 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 | 作業で必要なとき | スキル |
 | 自動では読まれない | `README.md`、`references/`、ひな形(写した先が読まれる) |
 
-クラウドのセッションには PC の `~/.claude` と、Git に入れていない `CLAUDE.local.md` が持ち込まれません([公式](https://code.claude.com/docs/en/cloud-environments))。リポジトリの `CLAUDE.md` と `.claude/rules/` は読まれ、claude.ai で有効にしたスキルも読み込まれます。そのプロジェクトで必ず守る決まりは、リポジトリの `CLAUDE.md` と `.claude/rules/` に書きます。claude.ai のチャットに届くのは、指示欄の文と、有効にしたスキルです。
+クラウドのセッションには PC の `~/.claude` と、Git に入れていない `CLAUDE.local.md` が持ち込まれません([公式](https://code.claude.com/docs/en/cloud-environments))。リポジトリの `CLAUDE.md` と `.claude/rules/` は読まれ、claude.ai の指示欄の文と、claude.ai で有効にしたスキルも読み込まれます。そのプロジェクトで必ず守る決まりは、リポジトリの `CLAUDE.md` と `.claude/rules/` に書きます。claude.ai のチャットに届くのは、指示欄の文と、有効にしたスキルです。
 
 ### rules を分類ごとに使う
 テーマごとに分ける決まりは、このリポジトリの `rules/<分類>/` に置きます。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、置いた範囲のすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。`rules/` と分類のフォルダは、最初の決まりを作るときに作ります。

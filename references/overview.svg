@@ -111,18 +111,20 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hir
 <path transform="translate(1390,144) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="1414" y="157" class="name">Instructions for Claude</text>
 <rect x="1374" y="274" width="460" height="32" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
 <path transform="translate(1390,282) scale(0.6667)" d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.252.252 0 0 0-.208-.11Z" fill="#59636e"/><text x="1414" y="295" class="name">plugins/</text>
-<rect x="1366" y="346" width="232" height="166" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
+<rect x="1366" y="346" width="232" height="204" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
 <path d="M1367,382 V354 q0,-7 7,-7 H1590 q7,0 7,7 V382 Z" fill="#f6f8fa"/>
 <text x="1382" y="370" class="title">cloud Code</text>
-<rect x="1610" y="346" width="232" height="166" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
+<rect x="1610" y="346" width="232" height="204" rx="8" fill="#fff" stroke="#57606a" stroke-width="2"/>
 <path d="M1611,382 V354 q0,-7 7,-7 H1834 q7,0 7,7 V382 Z" fill="#f6f8fa"/>
 <text x="1626" y="370" class="title">chat</text>
-<rect x="1374" y="396" width="216" height="32" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
-<path transform="translate(1390,404) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="1414" y="417" class="name">&lt;project&gt;/CLAUDE.md</text>
-<rect x="1374" y="434" width="216" height="32" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
-<path transform="translate(1390,442) scale(0.6667)" d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.252.252 0 0 0-.208-.11Z" fill="#59636e"/><text x="1414" y="455" class="name">&lt;project&gt;/.claude/rules/</text>
-<rect x="1374" y="472" width="216" height="32" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
-<path transform="translate(1390,480) scale(0.6667)" d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.252.252 0 0 0-.208-.11Z" fill="#59636e"/><text x="1414" y="493" class="name">plugins/</text>
+<rect x="1374" y="396" width="216" height="32" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<path transform="translate(1390,404) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="1414" y="417" class="name">Instructions for Claude</text>
+<rect x="1374" y="434" width="216" height="32" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+<path transform="translate(1390,442) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="1414" y="455" class="name">&lt;project&gt;/CLAUDE.md</text>
+<rect x="1374" y="472" width="216" height="32" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<path transform="translate(1390,480) scale(0.6667)" d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.252.252 0 0 0-.208-.11Z" fill="#59636e"/><text x="1414" y="493" class="name">&lt;project&gt;/.claude/rules/</text>
+<rect x="1374" y="510" width="216" height="32" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
+<path transform="translate(1390,518) scale(0.6667)" d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.252.252 0 0 0-.208-.11Z" fill="#59636e"/><text x="1414" y="531" class="name">plugins/</text>
 <rect x="1618" y="396" width="216" height="32" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
 <path transform="translate(1634,404) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="1658" y="417" class="name">Instructions for Claude</text>
 <rect x="1618" y="434" width="216" height="32" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
@@ -141,6 +143,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hir
 <text x="1752" y="337" class="rel" text-anchor="middle" style="fill:#8250df">sync</text>
 <path d="M1604,92 V32 Q1604,24 1596,24 H271 Q263,24 263,32 V46" fill="none" stroke="#8250df" stroke-width="3" marker-end="url(#a-p)"/>
 <text x="933.5" y="12" class="rel" text-anchor="middle" style="fill:#8250df">sync</text>
-<path d="M263,530 V750 Q263,758 271,758 H1474 Q1482,758 1482,750 V514" fill="none" stroke="#1a7f37" stroke-width="3" marker-end="url(#a-g)"/>
+<path d="M263,530 V750 Q263,758 271,758 H1474 Q1482,758 1482,750 V552" fill="none" stroke="#1a7f37" stroke-width="3" marker-end="url(#a-g)"/>
 <text x="872.5" y="746" class="rel" text-anchor="middle" style="fill:#1a7f37">push</text>
 </svg>
