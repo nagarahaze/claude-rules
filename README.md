@@ -1,8 +1,8 @@
 # claude-rules
 
-> 作者が自分用に作った決まりとひな形です。ほかの環境で期待どおりに動くことや、Claude の作業結果が改善することは保証しません。取り込む前に内容を確認してください。
+> 作者が自分用に作った決まりです。ほかの環境で期待どおりに動くことや、Claude の作業結果が改善することは保証しません。取り込む前に内容を確認してください。
 
-プロジェクトへ写して使う Claude Code の決まりと、新しいプロジェクトのひな形です。個人の情報は入れません。このリポジトリだけで使えます。
+プロジェクトへ写して使う Claude Code の決まりです。適用先はプロジェクトだけです。個人の情報は入れません。このリポジトリだけで使えます。
 
 ![全体図。claude-rules の決まりはプロジェクトへ写してローカルの Code が読み、push でクラウドの Code に届く。claude-plugins のプラグインは claude.ai に追加すると、チャットと Code に届く](references/overview.svg)
 
@@ -14,11 +14,11 @@
 | Git | clone と更新 | ZIP で入手する場合は不要 | `git --version` | https://git-scm.com/downloads |
 | Claude Code | 決まりを読んで使う | 必須 | `claude --version`(デスクトップアプリだけの場合は、アプリが開けること) | https://code.claude.com/docs/en/setup |
 
-`rules/` と `assets/` を使うのに、ほかのソフトは要りません。
+`rules/` を使うのに、ほかのソフトは要りません。
 
 ## 使い方
 
-このリポジトリを手元に置き、決まりとひな形をプロジェクトへ写して使います。環境ごとの標準シェル(Windows は PowerShell、macOS は zsh、Linux は bash)を使います。
+このリポジトリを手元に置き、決まりをプロジェクトへ写して使います。環境ごとの標準シェル(Windows は PowerShell、macOS は zsh、Linux は bash)を使います。
 
 1. このリポジトリを clone します(3つの環境で同じコマンドです)。clone 先を変えた場合は、下のコマンドの `Claude/Projects/claude-rules` を置き換えます。
    ```
@@ -26,21 +26,10 @@
    ```
    Git を使わない場合は、GitHub のリポジトリのページで「Code」→「Download ZIP」を選び、展開したフォルダを `claude-rules` の名前で同じ場所に置きます。
 2. プロジェクトのフォルダで、共通の決まりを写します(下の「決まりを写す」)。
-3. 同じフォルダで、ひな形の `CLAUDE.md` を写します。すでにある場合は上書きしません。写したあと、そのプロジェクト固有の内容に書き換えます。
+3. Claude を開き直し、`/memory` か `/context` で読み込まれた決まりを確かめます。
+4. 写した決まりを、そのプロジェクトのリポジトリに commit します。クラウドの Code はこれを読みます。
 
-   **Windows(PowerShell)**
-   ```powershell
-   if (-not (Test-Path CLAUDE.md)) { Copy-Item "$HOME\Claude\Projects\claude-rules\assets\project\CLAUDE.md" CLAUDE.md }
-   ```
-
-   **macOS(zsh)、Linux(bash)**
-   ```sh
-   [ -e CLAUDE.md ] || cp "$HOME/Claude/Projects/claude-rules/assets/project/CLAUDE.md" CLAUDE.md
-   ```
-4. Claude を開き直し、`/memory` か `/context` で読み込まれた決まりを確かめます。
-5. 写した決まりと `CLAUDE.md` を、そのプロジェクトのリポジトリに commit します。クラウドの Code はこれを読みます。
-
-手順や分野の知識のスキルは [claude-plugins](https://github.com/nagarahaze/claude-plugins) から、ユーザー単位かプロジェクト単位で追加します。自分だけの情報(PC の事情など)は `CLAUDE.local.md` に書き、`.gitignore` に入れます。
+手順や分野の知識のスキルと、プロジェクトの `CLAUDE.md` のひな形は [claude-plugins](https://github.com/nagarahaze/claude-plugins) にあります。プラグインはユーザー単位かプロジェクト単位で追加します。自分だけの情報(PC の事情など)は `CLAUDE.local.md` に書き、`.gitignore` に入れます。
 
 ### 決まりを写す
 このリポジトリの `rules/` のフォルダを、プロジェクトの `.claude/rules/nagarahaze/claude-rules/` へフォルダごと写します。`common/` はすべてのプロジェクトへ写し、ほかの分類は使うプロジェクトだけへ写します。
@@ -84,7 +73,7 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 | セッションの開始時 | プロジェクトの `CLAUDE.md`、`CLAUDE.local.md`、`paths` の無い rules |
 | 対象のファイルを読み書きしたとき | `paths` 付きの rules |
 | 作業で必要なとき | スキル |
-| 自動では読まれない | `README.md`、`references/`、このリポジトリの `rules/` とひな形(写した先が読まれる) |
+| 自動では読まれない | `README.md`、`references/`、このリポジトリの `rules/`(写した先が読まれる) |
 
 クラウドのセッションには、リポジトリに commit した `CLAUDE.md` と `.claude/rules/` が届き、claude.ai で有効にしたスキルも読み込まれます。Git に入れていない `CLAUDE.local.md` は届きません([公式](https://code.claude.com/docs/en/cloud-environments))。claude.ai のチャットに届くのは、有効にしたプラグインとスキルです。
 
@@ -92,7 +81,7 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 テーマごとに分ける決まりは、このリポジトリの `rules/<分類>/` に置きます。分類は1つのフォルダで、使うかどうかをフォルダ単位で選びます。拡張子やフォルダを限る決まりには `paths` を付けます。`paths` の無い決まりは、写したプロジェクトのすべての作業で毎回読まれます。`paths` は作業フォルダからの相対なので、拡張子で限る場合は `**/*.py` のように書きます。
 
 ### 確認した範囲
-- Windows: 決まりとひな形を写すコマンドは、一時フォルダで試しました。写した `rules/nagarahaze/claude-rules/common/` が Windows の Claude Code で読み込まれることを確かめました。
+- Windows: 決まりを写すコマンドは、一時フォルダで試しました。写した `rules/nagarahaze/claude-rules/common/` が Windows の Claude Code で読み込まれることを確かめました。
 - **macOS と Linux、クラウドのセッション、デスクトップアプリは未確認です。**
 - Windows で、GitHub からの clone ができることを確かめました。
 - ZIP の入手と `/memory` は未確認です。
@@ -107,8 +96,6 @@ git -C "$HOME/Claude/Projects/claude-rules" pull
 | `rules/` | 独自 | プロジェクトの `.claude/rules/` へ写す決まり。分類ごとのフォルダに分ける |
 | └ `common/` | 独自 | すべてのプロジェクトへ写す決まり |
 | └ `<分類>/` | 独自 | 使うプロジェクトだけへ写す決まり(あるときだけ作る) |
-| `assets/` | 独自 | ひな形を置くフォルダ |
-| └ `project/` | 独自 | 新しいプロジェクトへ写すひな形 |
 | `references/` | 独自 | 資料。`overview.svg` は2つのリポジトリの全体図(アイコンの一部は [primer/octicons](https://github.com/primer/octicons)、MIT) |
 | `README.md` | 慣例 | 説明 |
 | `.gitignore` `.gitattributes` | 慣例 | Git の設定 |
