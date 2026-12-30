@@ -43,6 +43,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hir
 <text x="44" y="116" class="title">~/.claude/</text>
 <rect x="36" y="136" width="454" height="32" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/>
 <path transform="translate(52,144) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="76" y="157" class="name">settings.json</text>
+<path transform="translate(270,144) scale(0.6667)" d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5Z" fill="#59636e"/><text x="294" y="157" class="name">CLAUDE.md</text>
 <rect x="36" y="196" width="462" height="364" rx="8" fill="#fff" stroke="#1a7f37" stroke-width="2"/>
 <rect x="28" y="188" width="462" height="364" rx="8" fill="#fff" stroke="#1a7f37" stroke-width="2"/>
 <path d="M29,224 V196 q0,-7 7,-7 H482 q7,0 7,7 V224 Z" fill="#dafbe1"/>
